@@ -1,5 +1,5 @@
 /* ORBIT ONE service worker — app shell + the five embedded apps */
-const VERSION = 'orbitone-v1.0.1';
+const VERSION = 'orbitone-v1.0.2';
 const SHELL = [
   './', './index.html', './manifest.json',
   './apps/orbit.html', './apps/pocket.html', './apps/budget.html',
