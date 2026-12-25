@@ -22,26 +22,29 @@
 <style>
 :root{
   --bg:#0b0e18;--surface:#141a2b;--surface-2:#1c2338;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
-  --ink:#f2f4fb;--ink-2:#c3c9dd;--muted:#8b93ab;--accent:#7c8cff;--accent-soft:rgba(124,140,255,.14);
+  --ink:#f2f4fb;--ink-2:#c3c9dd;--muted:#a3abc2;--accent:#7c8cff;--accent-soft:rgba(124,140,255,.14);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --font:"SUIT Variable","SUIT",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   color-scheme:dark;
 }
 html[data-theme="light"]{
   --bg:#eff1f8;--surface:#ffffff;--surface-2:#e9ecf6;--line:rgba(20,26,45,.1);--line-2:rgba(20,26,45,.2);
-  --ink:#161b2b;--ink-2:#454c66;--muted:#6d748c;--accent:#4a5cd6;--accent-soft:rgba(74,92,214,.12);
+  --ink:#161b2b;--ink-2:#454c66;--muted:#565d75;--accent:#4a5cd6;--accent-soft:rgba(74,92,214,.12);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{position:fixed;inset:0;display:flex;flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 header{flex:none;padding:calc(var(--sat) + 8px) 12px 0}
-.oh{display:flex;align-items:center;gap:9px;padding:0 4px 8px}
+.oh{display:flex;align-items:center;gap:9px;padding:0 4px 4px}
 .oh .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#8a98ff,#4a5cd6);color:#fff;font-size:14px;box-shadow:0 4px 14px rgba(90,110,255,.35)}
 .oh b{font-size:16px;font-weight:850;letter-spacing:.01em}
-.oh small{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.tools{margin-left:auto;display:flex;gap:2px;margin-right:-6px}
+.tools button{display:flex;align-items:center;gap:5px;height:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--ink-2);font:700 13px var(--font);cursor:pointer}
+.tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools button:active{background:var(--surface-2)}
 .otabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
-.otab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:750;cursor:pointer}
+.otab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:0;background:none;color:var(--muted);font-family:inherit;font-size:12px;font-weight:750;letter-spacing:-.02em;cursor:pointer}
 .otab i{font-style:normal;font-size:15px;line-height:1}
 .otab.on{background:var(--accent-soft);color:var(--accent)}
 .otab:active{transform:scale(.97)}
@@ -53,28 +56,48 @@ iframe.on{display:block}
 #stage.loading .spinner{display:grid}
 .spin{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--accent);animation:sp .8s linear infinite;margin:0 auto 8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-footer{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;padding:2px 10px calc(6px + var(--sab));font-size:10px;color:var(--muted)}
-footer button{border:0;background:none;color:var(--muted);font-family:inherit;font-size:10px;font-weight:700;padding:4px 6px;border-radius:6px;cursor:pointer}
-footer button:hover{color:var(--ink)}
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
 .scrim{position:absolute;inset:0;background:rgba(5,8,18,.6);backdrop-filter:blur(6px)}
 .panel{position:relative;width:min(520px,100%);max-height:86dvh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + var(--sab))}
 .panel .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:-4px auto 12px}
 .panel h2{font-size:18px;font-weight:850;margin:0 0 6px;letter-spacing:-.03em}
-.panel p{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 12px}
+.panel p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 12px}
 .panel .row{display:flex;gap:8px;flex-wrap:wrap}
-.panel button{flex:1;min-width:120px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.panel button{flex:1;min-width:120px;height:48px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:15px;font-weight:750;cursor:pointer}
 .panel button.primary{background:linear-gradient(160deg,#8a98ff,#5064d8);color:#fff;border-color:transparent}
-.panel button.ghost{background:none;color:ink}
-.panel label{display:block}
+.panel button.ghost{background:none}
+.panel label{display:flex;flex:1}
 #toast{position:fixed;left:50%;bottom:calc(30px + var(--sab));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:720px){
+  .sheet{align-items:center}
+  .panel{border-radius:20px;border-bottom:1px solid var(--line-2)}
+  .panel .grab{display:none}
+}
+/* PC: 왼쪽 메뉴, 오른쪽 화면 */
+@media(min-width:1000px){
+  body{flex-direction:row}
+  header{width:216px;display:flex;flex-direction:column;padding:20px 14px;border-right:1px solid var(--line)}
+  .oh{flex-wrap:wrap;padding:0 6px 18px;flex:1;align-content:flex-start;order:0;display:contents}
+  .oh .mark{display:none}
+  .oh b{padding:4px 12px 18px;font-size:18px}
+  .otabs{order:1;grid-template-columns:1fr;background:none;border:0;padding:0;gap:4px}
+  .otab{flex-direction:row;gap:12px;padding:12px;font-size:15px}
+  .otab i{font-size:18px}
+  .otab:hover,.tools button:hover{background:var(--surface-2)}
+  .otab.on:hover{background:var(--accent-soft)}
+  .tools{order:2;margin:auto 0 0;flex-direction:column}
+  .tools button{padding:0 12px;gap:12px;font-size:14px}
+  #stage{padding:16px;display:flex;justify-content:center}
+  iframe{max-width:760px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="oh"><span class="mark">◍</span><b>ORBIT ONE</b><small id="saveState">기록 저장됨</small></div>
+  <div class="oh"><span class="mark">◍</span><b>ORBIT ONE</b><span class="tools"><button type="button" data-act="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>백업</button><button type="button" data-act="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg>테마</button></span></div>
   <div class="otabs" role="tablist" aria-label="영역">
     <button class="otab on" data-tab="orbit" role="tab" aria-selected="true"><i>🪐</i>오빗</button>
     <button class="otab" data-tab="pocket" role="tab" aria-selected="false"><i>📅</i>포켓</button>
@@ -86,12 +109,6 @@ footer button:hover{color:var(--ink)}
 <main id="stage">
   <div class="spinner"><div><div class="spin"></div>불러오는 중</div></div>
 </main>
-<footer>
-  <button type="button" data-act="backup">백업</button>
-  <button type="button" data-act="theme">테마</button>
-  <span>다섯 앱 · 하나의 기록</span>
-</footer>
-
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="panel" id="panel"></div>
@@ -160,6 +177,7 @@ footer button:hover{color:var(--ink)}
     f.src = a.src;
     f.className = '';
     $('#stage').insertBefore(f, $('.spinner'));
+    if(window.top === window) f.dataset.own = '1';
     frames[a.id] = f;
     f.addEventListener('load', () => { $('#stage').classList.remove('loading'); status('기록 저장됨'); });
     return f;
@@ -201,23 +219,23 @@ footer button:hover{color:var(--ink)}
     a.href = url; a.download = 'orbit-one-backup-' + stamp + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
-    toast('백업 파일을 받았습니다');
+    toast('백업 파일을 받았어요');
   }
   function importFile(file){
     const r = new FileReader();
     r.onload = () => {
       let o;
-      try { o = JSON.parse(r.result); } catch(e){ toast('JSON 형식이 아닙니다'); return; }
-      if(!o || o.format !== 'orbit-one-backup' || !o.data) { toast('ORBIT ONE 백업 파일이 아닙니다'); return; }
+      try { o = JSON.parse(r.result); } catch(e){ toast('읽을 수 없는 파일이에요'); return; }
+      if(!o || o.format !== 'orbit-one-backup' || !o.data) { toast('오빗 백업 파일이 아니에요'); return; }
       LEGACY.forEach(a => {
         if(typeof o.data[a.id] === 'string'){ write(a.key, o.data[a.id]); if(state.data) state.data[a.id] = o.data[a.id]; }
       });
       saveState();
       closeSheet();
-      toast('불러왔습니다 · 화면을 새로 고칩니다');
+      toast('불러왔어요');
       setTimeout(() => location.reload(), 700);
     };
-    r.onerror = () => toast('파일을 읽을 수 없습니다');
+    r.onerror = () => toast('파일을 읽을 수 없어요');
     r.readAsText(file);
   }
 
@@ -230,9 +248,9 @@ footer button:hover{color:var(--ink)}
       const a = act.dataset.act;
       if(a === 'backup'){
         saveState();
-        openSheet('<h2>백업 · 불러오기</h2><p>다섯 영역의 기록이 JSON 한 파일에 담깁니다. 불러오면 이 기기의 기록을 그 파일로 바꿉니다.</p>' +
+        openSheet('<h2>백업 · 불러오기</h2><p>다섯 화면의 기록을 파일 하나로 받아요. 불러오면 지금 기록이 그 파일 내용으로 바뀌어요.</p>' +
           '<div class="row"><button class="primary" data-act="download">백업 파일 받기</button></div>' +
-          '<div class="row" style="margin-top:8px"><label><input type="file" id="imp" accept=".json,application/json" hidden><button data-act="pick">불러오기 (파일)</button></label></div>' +
+          '<div class="row" style="margin-top:8px"><label><input type="file" id="imp" accept=".json,application/json" hidden><button data-act="pick">파일에서 불러오기</button></label></div>' +
           '<div class="row" style="margin-top:8px"><button class="ghost" data-close>닫기</button></div>');
         return;
       }
@@ -256,6 +274,39 @@ footer button:hover{color:var(--ink)}
     const id = (location.hash || '').replace(/^#\//, '');
     if(byId[id]) show(id, false);
   });
+
+  /* 뒤로 가기: 열린 창부터 닫는다 */
+  /* 휴대폰 뒤로 가기: 열린 창 → 이전 화면 → 앱 밖 순서로 물러난다.
+     depth()는 지금 몇 겹 들어와 있는지, closeTop()은 맨 위 한 겹을 닫는 함수.
+     settled()는 겹을 줄인 뒤 주소(#…)를 지금 화면에 맞출 때만 쓴다.
+     포트폴리오 같은 다른 화면 안에 끼워 열렸을 때는 바깥 쪽 뒤로 가기에 맡긴다. */
+  function backNav(depth, closeTop, settled){
+    if(window.top!==window) return function(){};
+    function lv(s){ return (s&&s.bn)|0; }
+    var n=lv(history.state), wait=0;
+    function sync(){
+      if(wait) return;
+      var d=depth();
+      if(d>n){ while(n<d) history.pushState({bn:++n},''); }
+      else if(d<n){
+        var k=n-d; n=d;
+        wait=setTimeout(function(){ wait=0; sync(); },700);
+        history.go(-k);
+      }
+    }
+    window.addEventListener('popstate',function(e){
+      n=lv(e.state);
+      if(wait){ clearTimeout(wait); wait=0; if(settled) settled(); sync(); return; }
+      var g=0;
+      while(depth()>n && g++<8) closeTop();
+      sync();
+    });
+    function later(){ setTimeout(sync,0); setTimeout(sync,90); }
+    ['click','keyup','change','submit'].forEach(function(t){ document.addEventListener(t,later,true); });
+    later();
+    return sync;
+  }
+  backNav(() => $('#sheet').classList.contains('open') ? 1 : 0, closeSheet);
 
   /* boot */
   state = loadState();

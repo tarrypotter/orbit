@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>ORBIT</title>
 <style>
-:root{--bg:#0b0d12;--card:#141824;--card2:#10141f;--line:#232a3b;--txt:#e8ecf6;--mut:#8b94ab;--a:#7cf5c4;--b:#6c8cff;--h:56px;--n:64px}
+:root{--bg:#0b0d12;--card:#141824;--card2:#10141f;--line:#232a3b;--txt:#e8ecf6;--mut:#a2abc1;--a:#7cf5c4;--b:#6c8cff;--h:56px;--n:64px}
 *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-sizing:border-box}
 input,textarea{-webkit-user-select:text;user-select:text;font-size:16px!important;font-family:inherit}
 [hidden]{display:none!important}
@@ -18,7 +18,7 @@ p,h1,h2,h3{margin:0}
 header.top{flex:none;height:calc(var(--h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);background:rgba(11,13,18,.9);backdrop-filter:blur(14px)}
 .ib{width:44px;height:44px;border:0;background:none;color:var(--txt);display:grid;place-items:center;border-radius:50%;font-size:26px;line-height:1}
 .ib:active{background:var(--card)}
-#ttl{flex:1;font-weight:700;font-size:18px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttl{flex:1;padding-left:8px;font-weight:700;font-size:18px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ttl.logo{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:4px}
 main{flex:1;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px calc(26px + env(safe-area-inset-bottom));display:none;scrollbar-width:none}
@@ -29,7 +29,7 @@ main{flex:1;position:relative;overflow:hidden}
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes fade{from{opacity:0}}
 nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(11,13,18,.92);backdrop-filter:blur(14px)}
-.tab{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;transition:color .2s}
+.tab{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;transition:color .2s}
 .tab.on{color:var(--a)}
 .tab.on svg{filter:drop-shadow(0 0 6px rgba(124,245,196,.6))}
 .mut,small{color:var(--mut)}
@@ -38,15 +38,15 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 17px;border-radius:24px;background:linear-gradient(135deg,#182036,#101522);border:1px solid var(--line);margin-bottom:16px}
 .hero h2{font-weight:750;font-size:29px;margin:3px 0 5px;letter-spacing:-1px;line-height:1}
 .hero h2 .of{color:var(--mut);font-size:19px;font-weight:650}
-.hero .meta{font-size:11.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.hero .meta{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
 .hero .meta b{color:var(--a);font-weight:800}
 
 /* 섹션 헤더 */
 .secline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 3px 9px}
-.secline>span{font-size:10.5px;font-weight:850;letter-spacing:.13em;color:var(--mut)}
-.secline .side{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--mut)}
-.secline button{font-size:11px;font-weight:750;color:var(--txt);text-decoration:underline;text-underline-offset:3px}
-.secline button:disabled{color:var(--line);text-decoration:none}
+.secline>span{font-size:12px;font-weight:850;letter-spacing:.13em;color:var(--mut)}
+.secline .side{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--mut)}
+.secline button{min-height:44px;margin:-14px 0;padding:0 4px;font-size:13px;font-weight:750;color:var(--txt);text-decoration:underline;text-underline-offset:3px}
+.secline button:disabled{color:#6b748a;text-decoration:none}
 
 /* 체크 습관 카드 */
 .card-h{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:9px;transition:transform .15s}
@@ -55,7 +55,7 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .em{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--c) 17%,transparent);flex:none}
 .fl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .fl b{font-size:14.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl small{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.fl small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:transparent;font-size:19px;font-weight:700;transition:.25s;flex:none}
 .chk.on{background:var(--c);border-color:var(--c);color:#06120d;transform:scale(1.06);box-shadow:0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
 
@@ -67,8 +67,8 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .cc-top .em{width:38px;height:38px;font-size:19px;border-radius:12px}
 .cc-nm{flex:1;min-width:0}
 .cc-nm b{display:block;font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cc-nm small{display:block;font-size:10.5px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
-.pct{flex:none;font-size:10.5px;font-weight:850;letter-spacing:.03em;color:var(--c);padding:4px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cc-nm small{display:block;font-size:12px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.pct{flex:none;font-size:12px;font-weight:850;letter-spacing:.03em;color:var(--c);padding:4px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .valrow{display:flex;align-items:baseline;gap:6px;margin-top:8px}
 .valrow .v{font-size:34px;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1;transition:transform .16s cubic-bezier(.2,1.4,.5,1)}
 .valrow .v.bump{transform:scale(1.08)}
@@ -79,16 +79,16 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .btns button{min-height:48px;border-radius:14px;font-weight:850;transition:transform .1s}
 .btns .minus{flex:0 0 68px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:22px}
 .btns .plus{flex:1;background:var(--c);color:#06120d;font-size:19px;display:flex;align-items:center;justify-content:center;gap:7px}
-.btns .plus em{font-style:normal;font-size:11.5px;font-weight:800;opacity:.72;letter-spacing:.03em}
+.btns .plus em{font-style:normal;font-size:12px;font-weight:800;opacity:.72;letter-spacing:.03em}
 .btns button:active{transform:scale(.975)}
 .btns button:disabled{opacity:.32}
-.cc-foot{margin-top:8px;font-size:10.5px;color:var(--mut);line-height:1.5;font-variant-numeric:tabular-nums}
+.cc-foot{margin-top:8px;font-size:12px;color:var(--mut);line-height:1.5;font-variant-numeric:tabular-nums}
 
 /* 기록 로그 */
 .log{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .log li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px}
 .log li:last-child{border-bottom:0}
-.log time{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.log time{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .log .who{display:flex;align-items:center;gap:7px;min-width:0}
 .log .who i{width:7px;height:7px;border-radius:50%;flex:none}
 .log .who b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -100,10 +100,10 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 8px;text-align:center}
 .stat b{display:block;font-size:21px;letter-spacing:-.03em}
-.stat small{font-size:10.5px}
+.stat small{font-size:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:12px}
 .box>h3{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.box>h3 span{font-size:10.5px;font-weight:650;color:var(--mut)}
+.box>h3 span{font-size:12px;font-weight:650;color:var(--mut)}
 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .heat i{aspect-ratio:1;border-radius:8px;display:block}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
@@ -111,7 +111,7 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .wrow .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wcells{display:flex;gap:4px}
 .wcells i{width:15px;height:15px;border-radius:5px;background:#1d2331;display:block}
-.legend{display:flex;gap:10px;margin-top:11px;font-size:10px;color:var(--mut);flex-wrap:wrap}
+.legend{display:flex;gap:10px;margin-top:11px;font-size:12px;color:var(--mut);flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:5px}
 .legend b{width:9px;height:9px;border-radius:3px;display:block}
 
@@ -143,10 +143,10 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 /* 분야별 추천 */
 .orbit-reco{margin:0 0 14px;padding:13px;border:1px solid var(--line);background:rgba(108,140,255,.065);border-radius:16px}
 .orbit-reco-title{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
-.orbit-reco-title strong{font-size:13px}.orbit-reco-title span{font-size:11px;color:var(--mut)}
+.orbit-reco-title strong{font-size:13px}.orbit-reco-title span{font-size:12px;color:var(--mut)}
 .orbit-reco-cats{display:flex;overflow-x:auto;gap:6px;padding:2px 0 9px;scrollbar-width:none;overscroll-behavior-x:contain}
 .orbit-reco-cats::-webkit-scrollbar{display:none}
-.orbit-reco-cats button{flex:none;min-height:36px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:12.5px;font-weight:750}
+.orbit-reco-cats button{flex:none;min-height:42px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:12.5px;font-weight:750}
 .orbit-reco-cats button[aria-pressed="true"]{background:var(--a);color:#06120d;border-color:var(--a)}
 .orbit-reco-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:150px;overflow-y:auto;overscroll-behavior:contain}
 .orbit-reco-list button{text-align:left;min-width:0;min-height:44px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt);font-size:12px;overflow-wrap:anywhere}
@@ -162,36 +162,41 @@ nav.tabs{flex:none;height:calc(var(--n) + env(safe-area-inset-bottom));padding-b
 .grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 12px}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .sheet-head h2{font-size:16px;font-weight:850}
-.sheet-head .x{width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--mut);font-size:15px}
+.sheet-head .x{width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--mut);font-size:15px}
 .fld{display:block;margin:13px 0}
-.fld>span{display:block;font-size:10.5px;font-weight:850;letter-spacing:.08em;color:var(--mut);margin-bottom:6px}
-.fld>span em{font-style:normal;color:#5e6779;font-weight:700;letter-spacing:0;margin-left:5px}
+.fld>span{display:block;font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--mut);margin-bottom:6px}
+.fld>span em{font-style:normal;color:#8f98ad;font-weight:700;letter-spacing:0;margin-left:5px}
 .fld input[type=text],.fld input[type=number]{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--txt)}
 .fld input:focus{outline:none;border-color:var(--a)}
 .inline{display:flex;align-items:center;gap:7px;margin-top:7px}
 .inline input{flex:1;min-width:0}
-.inline em{font-style:normal;font-size:11px;color:var(--mut)}
-.hint{font-size:10.5px;color:#5e6779;margin-top:7px;line-height:1.6}
+.inline em{font-style:normal;font-size:12px;color:var(--mut)}
+.hint{font-size:12px;color:#8f98ad;margin-top:7px;line-height:1.6}
 .sheet-actions{display:flex;gap:8px;margin-top:16px}
 .sheet-actions .danger{flex:0 0 84px;border:1px solid rgba(226,96,63,.4);background:rgba(226,96,63,.1);color:#ff8f6b;font-size:13px;font-weight:800;border-radius:12px;min-height:50px}
 .sheet-actions .primary{flex:1;min-height:50px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#06120d;font-size:15px;font-weight:850}
-.col{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid transparent}
+.col{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;border:2px solid transparent}
 .col[aria-pressed="true"]{border-color:var(--txt);box-shadow:0 0 0 2px #12161f inset}
 
+
+@media(min-width:720px){#avplus-shade.open{align-items:center}#avplus-panel{border-radius:24px}}
+.view>*{max-width:640px;margin-left:auto;margin-right:auto}
+@media(min-width:720px){#sheetWrap{align-items:center;justify-content:center}.sheet{max-width:480px;border-radius:24px;border-bottom:1px solid var(--line)}.sheet .grab{display:none}}
+body:has(#add[hidden]) #avplus-fab{right:12px}body:has(#back:not([hidden])) #avplus-fab{display:none}
 /* 토스트 */
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(6px);z-index:4000;
   padding:10px 16px;border-radius:12px;background:#eef2fb;color:#0b0d12;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 
 /* APPVERSE PLUS 패널 */
-#avplus-fab{position:fixed;z-index:10000;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));height:47px;padding:0 18px;background:linear-gradient(110deg,#3e54db,#7359ea);color:#fff;border:none;border-radius:999px;box-shadow:0 8px 26px #2228;font-size:13px;font-weight:850;font-family:system-ui,sans-serif;letter-spacing:.02em;touch-action:manipulation;cursor:pointer}
+#avplus-fab{position:fixed;z-index:10000;right:60px;top:calc(9px + env(safe-area-inset-top,0px));height:38px;padding:0 15px;background:linear-gradient(110deg,#3e54db,#7359ea);color:#fff;border:none;border-radius:999px;font-size:13px;font-weight:850;font-family:system-ui,sans-serif;letter-spacing:.02em;touch-action:manipulation;cursor:pointer}
 #avplus-shade{position:fixed;inset:0;z-index:10001;background:#070f2699;display:none;align-items:flex-end;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;touch-action:auto}
 #avplus-shade.open{display:flex}
 #avplus-panel{width:100%;max-width:640px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:22px 19px calc(24px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:#f7f8fc;color:#17203a;box-shadow:0 -20px 60px #0004;user-select:text;-webkit-user-select:text;touch-action:pan-y}
 #avplus-panel *{box-sizing:border-box}#avplus-panel h2{font-size:24px;line-height:1.2;font-weight:900;margin:3px 0 8px}#avplus-panel p{font-size:13px;color:#64708a;line-height:1.5;margin:5px 0 15px}#avplus-panel button{touch-action:manipulation}
-.avp-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.avp-kicker{font-size:10px;font-weight:900;letter-spacing:.13em;color:#626edb}.avp-close{min-width:44px;min-height:44px;border:0;border-radius:13px;background:#e8eaf3;color:#17203a;font-size:23px}
+.avp-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.avp-kicker{font-size:12px;font-weight:900;letter-spacing:.13em;color:#626edb}.avp-close{min-width:44px;min-height:44px;border:0;border-radius:13px;background:#e8eaf3;color:#17203a;font-size:23px}
 .avp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.avp-stat{background:white;padding:15px;border-radius:17px;border:1px solid #e7e9f0}.avp-stat b{display:block;font-size:25px;letter-spacing:-.04em;font-weight:900;overflow-wrap:anywhere}.avp-stat span{display:block;font-size:12px;color:#68738b;font-weight:700;margin-top:3px}
-.avp-card{background:white;border:1px solid #e7e9f0;border-radius:17px;padding:15px;margin-top:12px}.avp-card h3{font-size:15px;font-weight:850;margin:0 0 10px}.avp-progress{height:9px;border-radius:99px;background:#e9edf5;overflow:hidden;margin:8px 0}.avp-progress i{display:block;height:100%;background:linear-gradient(90deg,#5065e9,#8c72f3);border-radius:inherit}.avp-rows{display:grid;gap:9px}.avp-item{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.avp-item b{font-weight:800}.avp-item small{color:#728096}.avp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.avp-actions button{padding:12px 9px;border:0;border-radius:13px;background:#e9edf8;color:#27304c;font-size:13px;font-weight:800;min-height:44px}.avp-actions .primary{background:#2735ab;color:white}.avp-bars{display:flex;align-items:end;gap:5px;height:100px;margin:16px 0 9px}.avp-bars div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:100%;font-size:10px;color:#68738b}.avp-bars i{width:100%;max-width:42px;background:linear-gradient(180deg,#8a7afa,#4e62d7);border-radius:7px 7px 2px 2px;min-height:3px}
+.avp-card{background:white;border:1px solid #e7e9f0;border-radius:17px;padding:15px;margin-top:12px}.avp-card h3{font-size:15px;font-weight:850;margin:0 0 10px}.avp-progress{height:9px;border-radius:99px;background:#e9edf5;overflow:hidden;margin:8px 0}.avp-progress i{display:block;height:100%;background:linear-gradient(90deg,#5065e9,#8c72f3);border-radius:inherit}.avp-rows{display:grid;gap:9px}.avp-item{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.avp-item b{font-weight:800}.avp-item small{color:#728096}.avp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.avp-actions button{padding:12px 9px;border:0;border-radius:13px;background:#e9edf8;color:#27304c;font-size:13px;font-weight:800;min-height:44px}.avp-actions .primary{background:#2735ab;color:white}.avp-bars{display:flex;align-items:end;gap:5px;height:100px;margin:16px 0 9px}.avp-bars div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:100%;font-size:12px;color:#68738b}.avp-bars i{width:100%;max-width:42px;background:linear-gradient(180deg,#8a7afa,#4e62d7);border-radius:7px 7px 2px 2px;min-height:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -380,10 +385,10 @@ home(){
     ${hs.length?hs.map(card).join(''):'<div class="empty">아직 등록한 항목이 없어요.<br>우측 상단 ＋로 체크 습관이나 카운터를 만들어 보세요.</div>'}
     <div class="secline"><span>오늘 기록</span><div class="side"><span>${todayLog().length}건</span><button data-act="undo" ${todayLog().length?'':'disabled'}>마지막 되돌리기</button></div></div>
     ${logList(10)}
-    <p class="mut center" style="font-size:10.5px;margin-top:16px;line-height:1.7">숫자는 오늘 기준으로 쌓이고, 날짜가 바뀌면 새로 시작합니다.<br>모든 기록은 이 기기에만 저장돼요.</p>`;
+    `;
 },
 focus(){const ss=S.sessions.filter(s=>s.d==TODAY());
-  return `<div class="center mut" id="mode" style="letter-spacing:4px;font-weight:800;font-size:11px;margin-top:6px"></div>
+  return `<div class="center mut" id="mode" style="letter-spacing:4px;font-weight:800;font-size:12px;margin-top:6px"></div>
   <div class="timer" id="tw"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#232a3b" stroke-width="2.4"/><circle id="rg" cx="20" cy="20" r="17" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
   <div class="c"><div id="tm">00:00</div><small>오늘 ${ss.length}세션 · ${ss.reduce((a,s)=>a+s.m,0)}분</small></div></div>
   <div class="chips" style="justify-content:center;margin-bottom:18px">${[15,25,45,60].map(m=>`<button class="chip ${S.settings.focus==m?'on':''}" data-fm="${m}">${m}분</button>`).join('')}</div>
@@ -399,7 +404,7 @@ stats(){
   const weekAvg=Math.round(days.reduce((a,x)=>a+x.p,0)/7);
   return `<div class="grid3"><div class="stat"><b>${tot}</b><small>총 집중(분)</small></div><div class="stat"><b>${S.sessions.length}</b><small>세션</small></div><div class="stat"><b>${bs}</b><small>최장 연속</small></div></div>
   <div class="box"><h3>이번 주 달성률 <span>평균 ${weekAvg}%</span></h3>
-    <div style="display:flex;gap:5px;align-items:end;height:84px">${days.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:100%"><i style="width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#7cf5c4,#6c8cff);height:${Math.max(4,x.p)}%"></i><small style="font-size:10px">${x.l}</small></div>`).join('')}</div>
+    <div style="display:flex;gap:5px;align-items:end;height:84px">${days.map(x=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:100%"><i style="width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#7cf5c4,#6c8cff);height:${Math.max(4,x.p)}%"></i><small style="font-size:12px">${x.l}</small></div>`).join('')}</div>
   </div>
   <div class="box"><h3>습관별 최근 7일</h3>${rows}
     <div class="legend"><span><b style="background:#1d2331"></b>미달성</span><span><b style="background:#7cf5c4"></b>달성</span></div></div>
@@ -407,11 +412,11 @@ stats(){
   <div class="box"><h3>최근 28일 달성도</h3>${heat(f,'#7cf5c4')}</div>`},
 set(){return `<div class="box"><h3>휴식 시간</h3><div class="chips">${[3,5,10,15].map(m=>`<button class="chip ${S.settings.break==m?'on':''}" data-bm="${m}">${m}분</button>`).join('')}</div></div>
   <div class="box"><h3>데이터 <span>JSON</span></h3><div style="display:grid;gap:9px"><button class="btn-ghost" data-act="exp">백업 내보내기</button><label class="btn-ghost center" style="display:block">백업 불러오기<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn-danger" data-act="wipe">전체 초기화</button></div></div>
-  <div class="center mut" style="font-size:10.5px;line-height:1.8">ORBIT v2.0 · 습관 체크 + 카운터<br>데이터는 이 기기에만 저장돼요</div>`},
+  <div class="center mut" style="font-size:12px;line-height:1.8">기록은 이 기기에만 저장돼요</div>`},
 detail(){const h=S.habits.find(x=>x.id==sel);if(!h)return '';
   const n28=Array.from({length:28},(_,i)=>isDone(h,dayAgo(i))?1:0).reduce((a,b)=>a+b),r=Math.round(n28/28*100);
   const st=streak(h),v=todayAmount(h),p=pctOf(h),unit=h.unit?' '+esc(h.unit):'';
-  const top=`<div class="hero detail" style="--c:${h.color}"><div><div class="mut" style="font-size:12px">${h.emoji} ${esc(h.name)}</div><h2>🔥 ${st}일</h2><div class="mut" style="font-size:11.5px">현재 연속 기록</div></div>${ring(r,92,r+'%')}</div>`;
+  const top=`<div class="hero detail" style="--c:${h.color}"><div><div class="mut" style="font-size:12px">${h.emoji} ${esc(h.name)}</div><h2>🔥 ${st}일</h2><div class="mut" style="font-size:12px">현재 연속 기록</div></div>${ring(r,92,r+'%')}</div>`;
   const body=h.type==='count'?`
     <div class="box" style="--c:${h.color}"><h3>오늘 <span>${h.goal>0?'목표 '+nf(h.goal)+unit:'목표 없음'}</span></h3>
       <div class="valrow"><b class="v" data-v="${h.id}" style="font-size:40px">${nf(v)}</b><span class="goal">${h.goal>0?'/ '+nf(h.goal)+unit:(h.unit||'')}</span>${h.goal>0?`<span class="pct" style="margin-left:auto">${p>=100?'달성':p+'%'}</span>`:''}</div>
@@ -441,6 +446,39 @@ function render(){const v=stack[stack.length-1];
   $('#ttl').textContent=v=='detail'?(h?h.name:''):TITLES[v];
   $('#ttl').classList.toggle('logo',v=='home');
   paintTimer();}
+/* 휴대폰 뒤로 가기: 열린 창 → 이전 화면 → 앱 밖 순서로 물러난다.
+   depth()는 지금 몇 겹 들어와 있는지, closeTop()은 맨 위 한 겹을 닫는 함수.
+   settled()는 겹을 줄인 뒤 주소(#…)를 지금 화면에 맞출 때만 쓴다.
+   포트폴리오 같은 다른 화면 안에 끼워 열렸을 때는 바깥 쪽 뒤로 가기에 맡긴다. */
+function backNav(depth, closeTop, settled){
+  var fr=null; try{ fr=window.frameElement; }catch(e){}
+  if(window.top!==window && !(fr && fr.dataset.own)) return function(){};
+  function lv(s){ return (s&&s.bn)|0; }
+  var n=lv(history.state), wait=0;
+  function sync(){
+    if(wait) return;
+    var d=depth();
+    if(d>n){ while(n<d) history.pushState({bn:++n},''); }
+    else if(d<n){
+      var k=n-d; n=d;
+      wait=setTimeout(function(){ wait=0; sync(); },700);
+      history.go(-k);
+    }
+  }
+  window.addEventListener('popstate',function(e){
+    var was=n; n=lv(e.state);
+    if(wait || was>n) e.stopImmediatePropagation();
+    if(wait){ clearTimeout(wait); wait=0; if(settled) settled(); sync(); return; }
+    var g=0;
+    while(depth()>n && g++<8) closeTop();
+    sync();
+  });
+  function later(){ setTimeout(sync,0); setTimeout(sync,90); }
+  ['click','keyup','change','submit'].forEach(function(t){ document.addEventListener(t,later,true); });
+  later();
+  return sync;
+}
+backNav(()=>(!$('#sheetWrap').hidden||(document.getElementById('avplus-shade')||{classList:{contains(){return false}}}).classList.contains('open'))?1:0,()=>{if(!$('#sheetWrap').hidden)closeSheet();else document.getElementById('avplus-close').click()});
 window.addEventListener('popstate',()=>{if(stack.length>1){stack.pop();render()}});
 
 /* ---------- 값 변경 (체크 / 카운터 증감) ---------- */
@@ -646,7 +684,7 @@ function insight(){const s=getData(),day=today();
 function open(){const shade=$('#avplus-shade');if(!shade)return;shade.classList.add('open');shade.setAttribute('aria-hidden','false');$('#avplus-content').innerHTML=insight();}
 function close(){$('#avplus-shade')?.classList.remove('open');$('#avplus-shade')?.setAttribute('aria-hidden','true');}
 function downloadBackup(){const obj=getData();const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.href=u;a.download='orbit-lab-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);}
-function install(){if($('#avplus-fab'))return;document.body.insertAdjacentHTML('beforeend',`<button type="button" id="avplus-fab" aria-label="PLUS 인사이트 열기">✦ PLUS</button><div id="avplus-shade" aria-hidden="true"><div id="avplus-panel" role="dialog" aria-modal="true" aria-label="APPVERSE PLUS 인사이트"><div class="avp-head"><div><div class="avp-kicker">APPVERSE LAB EDITION · V2</div><h2>ORBIT 인사이트</h2><p>현재 기록을 토대로 분석한 로컬 대시보드</p></div><button class="avp-close" id="avplus-close" type="button" aria-label="닫기">×</button></div><div id="avplus-content"></div><div class="avp-actions"><button type="button" class="primary" id="avplus-refresh">통계 새로고침</button><button type="button" id="avplus-export">JSON 백업</button></div><p>이 기능은 원본 화면과 기록을 유지합니다. 기록은 이 기기의 APPVERSE 저장 공간에 보관됩니다.</p></div></div>`);$('#avplus-fab').addEventListener('click',open);$('#avplus-close').addEventListener('click',close);$('#avplus-refresh').addEventListener('click',()=>$('#avplus-content').innerHTML=insight());$('#avplus-export').addEventListener('click',downloadBackup);$('#avplus-shade').addEventListener('click',e=>{if(e.target.id==='avplus-shade')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+function install(){if($('#avplus-fab'))return;document.body.insertAdjacentHTML('beforeend',`<button type="button" id="avplus-fab" aria-label="요약 보기">요약</button><div id="avplus-shade" aria-hidden="true"><div id="avplus-panel" role="dialog" aria-modal="true" aria-label="요약"><div class="avp-head"><div><h2>습관 요약</h2></div><button class="avp-close" id="avplus-close" type="button" aria-label="닫기">×</button></div><div id="avplus-content"></div><div class="avp-actions"><button type="button" class="primary" id="avplus-refresh">새로고침</button><button type="button" id="avplus-export">백업 받기</button></div></div></div>`);$('#avplus-fab').addEventListener('click',open);$('#avplus-close').addEventListener('click',close);$('#avplus-refresh').addEventListener('click',()=>$('#avplus-content').innerHTML=insight());$('#avplus-export').addEventListener('click',downloadBackup);$('#avplus-shade').addEventListener('click',e=>{if(e.target.id==='avplus-shade')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
 })();
 </script></body>
