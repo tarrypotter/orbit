@@ -98,7 +98,7 @@ function render() {
   $('#subs').hidden = p || !SUBS[R.tab];
   v.className = 'view v-' + (p ? 'page ' + p.cls : R.tab + (SUBS[R.tab] ? ' s-' + R.sub[R.tab] : ''));
   v.innerHTML = p ? p.html() : (V[R.tab + '_' + R.sub[R.tab]] || V[R.tab])();
-  v.scrollTop = top; if (p && p.after) p.after(); tick();
+  v.scrollTop = top; $$('.grassw').forEach(g => g.scrollLeft = 9999); if (p && p.after) p.after(); tick();
 }
 const viewKey = () => R.page ? 'p' + R.page.id : R.tab + (R.sub[R.tab] || '');
 function go(tab, sub, quiet) {
