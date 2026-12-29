@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>ORBIT ONE</title>
+<meta name="description" content="습관, 일정, 메모, 가계부, 더치페이, 집중과 수면을 하루 한 화면에서.">
+<meta name="theme-color" content="#F3F4F6">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ORBIT ONE">
+<meta property="og:title" content="ORBIT ONE"><meta property="og:description" content="습관, 일정, 가계부, 집중과 수면을 하루 한 화면에서"><meta property="og:image" content="https://tarrypotter.github.io/orbit/icon-512.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<script>try{var t=localStorage.getItem('orbitone.theme')||'system';document.documentElement.dataset.theme=t==='dark'||t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./css/app.css?v=2.0.0">
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <div id="subs" role="tablist"></div>
+  <main id="view" class="view"></main>
+  <nav id="nav" aria-label="메뉴"></nav>
+</div>
+<button id="fab" data-a="quick" aria-label="적기"></button>
+<div id="sheet"><i data-close></i><div id="shP" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shh"><span id="shT"></span><button class="ib" data-close aria-label="닫기"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shB"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./js/core.js?v=2.0.0"></script>
+<script src="./js/quick.js?v=2.0.0"></script>
+<script src="./js/today.js?v=2.0.0"></script>
+<script src="./js/habit.js?v=2.0.0"></script>
+<script src="./js/plan.js?v=2.0.0"></script>
+<script src="./js/money.js?v=2.0.0"></script>
+<script src="./js/time.js?v=2.0.0"></script>
+<script src="./js/more.js?v=2.0.0"></script>
+</body>
+</html>
