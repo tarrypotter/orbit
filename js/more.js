@@ -80,4 +80,4 @@ document.addEventListener('keydown', e => {
 });
 ['gesturestart', 'dblclick'].forEach(t => document.addEventListener(t, e => { if (!e.target.closest('input,textarea')) e.preventDefault(); }, { passive: false }));
 start();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) (()=>Promise.reject())('./sw.js', { updateViaCache: 'none' }).catch(() => { });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => { });
