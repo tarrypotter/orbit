@@ -1,5 +1,5 @@
 /* ORBIT ONE 서비스워커: 화면은 새것 먼저, 나머지는 받아 둔 것 먼저 */
-const VERSION = 'orbitone-v2.0.0', V = '?v=2.0.0';
+const VERSION = 'orbitone-v2.1.0', V = '?v=2.0.0';
 const SHELL = ['./', './manifest.json', './css/app.css' + V, ...['core', 'quick', 'today', 'habit', 'plan', 'money', 'time', 'more'].map(n => './js/' + n + '.js' + V), './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 const FONT = 'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/';
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
